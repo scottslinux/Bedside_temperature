@@ -154,7 +154,7 @@ else
   
   Wire.end();
 
-  //setting SDA/SCL to input holds them high stopping current from returning from the 
+  //setting SDA/SCL to input stopping current from returning from the 
   //sensor and screen to the pin. Removes the voltage gradient. A transistor would elimate any
   //voltage going to the breakout boards by cutting VCC completely.
 
