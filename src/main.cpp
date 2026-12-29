@@ -5,12 +5,11 @@
 #include <Fonts/FreeMonoBold9pt7b.h>>
 #include "digital_718pt7b.h"
 #include "digital_714pt7b.h"
+#include "specialElite_24.h"
 #include <Adafruit_Sensor.h>
 #include <Adafruit_BME280.h>
 
 
-#define SEALEVELPRESSURE_HPA (1013.25)
-#define TouchPin D1  //capacitive touch on D0 (GPIO 2). Deep sleep wake only works on GPIO 0-5 (D0-D3)
 
 Adafruit_BME280 bme; // I2C
 
@@ -18,6 +17,9 @@ Adafruit_BME280 bme; // I2C
 #define SCREEN_HEIGHT 128 // OLED display height, in pixels
 #define OLED_RESET -1     // can set an oled reset pin if desired
 #define OLED_VCCpin D2  //to prevent current loss during sleep will provide power with GPIO
+#define TouchPin D1  //capacitive touch on D0 (GPIO 2). Deep sleep wake only works on GPIO 0-5 (D0-D3)
+#define SEALEVELPRESSURE_HPA (1013.25)
+
 
 
 
@@ -27,7 +29,7 @@ ulong readingInterval=1000; // 1 second
 ulong lastReading=millis();
 
 ulong lastSleep=millis();
-ulong sleepInterval=30000;
+ulong sleepInterval=120000;
 
 
 struct BME_readings{
@@ -54,14 +56,20 @@ BME_readings readSensor()
 void update_display()
 {
   display.clearDisplay();
-  display.drawRoundRect(0,0,128,128,3,SH110X_WHITE);
-  display.drawRoundRect(1,1,126,126,3,SH110X_WHITE);
+ //display.drawRoundRect(0,0,128,128,3,SH110X_WHITE);
+  //display.drawRoundRect(1,1,126,126,3,SH110X_WHITE);
 
-  display.setFont(&digital_714pt7b);
-  display.setCursor(0,40);
-  display.printf("  Tmp: %.1f\n  Hum: %.1f\n  Bar: %.1f",BME_Data.tempF, BME_Data.Humid, BME_Data.Press);
-  display.drawCircle(112,24,3,SH110X_WHITE);
+  display.setFont(&SpecialElite_Regular24pt7b);
+  display.setCursor(0,50);
+  display.printf("   %.0f\n   %.0f\n ",BME_Data.tempF, BME_Data.Humid);
+  display.drawCircle(104,14,5,SH110X_WHITE);
+  display.drawCircle(104,14,4,SH110X_WHITE);
 
+  display.drawCircle(104,70,5,SH110X_WHITE);
+  display.drawCircle(104,70,4,SH110X_WHITE);
+  display.drawCircle(115,90,5,SH110X_WHITE);
+  display.drawCircle(115,90,4,SH110X_WHITE);
+  display.drawLine(104,90,115,70,SH110X_WHITE);
 
   display.display();
 
