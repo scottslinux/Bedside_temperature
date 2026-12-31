@@ -59,17 +59,25 @@ void update_display()
  //display.drawRoundRect(0,0,128,128,3,SH110X_WHITE);
   //display.drawRoundRect(1,1,126,126,3,SH110X_WHITE);
 
+  display.setFont(&FreeMonoBold9pt7b);
+  display.setCursor(0,35);
+  display.print("TMP:");
+  display.setCursor(0,85);
+  display.print("HUM:");
   display.setFont(&SpecialElite_Regular24pt7b);
-  display.setCursor(0,50);
-  display.printf("   %.0f\n   %.0f\n ",BME_Data.tempF, BME_Data.Humid);
+  display.setCursor(5,50);
+  display.printf("   %.0f\n",BME_Data.tempF);
+  display.setCursor(18,95);
+  display.printf("  %.0f",BME_Data.Humid);
   display.drawCircle(104,14,5,SH110X_WHITE);
   display.drawCircle(104,14,4,SH110X_WHITE);
 
-  display.drawCircle(104,70,5,SH110X_WHITE);
-  display.drawCircle(104,70,4,SH110X_WHITE);
-  display.drawCircle(115,90,5,SH110X_WHITE);
-  display.drawCircle(115,90,4,SH110X_WHITE);
-  display.drawLine(104,90,115,70,SH110X_WHITE);
+
+  display.drawCircle(110,70,5,SH110X_WHITE);
+  display.drawCircle(110,70,4,SH110X_WHITE);
+  display.drawCircle(122,90,5,SH110X_WHITE);
+  display.drawCircle(122,90,4,SH110X_WHITE);
+  display.drawLine(108,85,124,70,SH110X_WHITE);
 
   display.display();
 
